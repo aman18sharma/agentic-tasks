@@ -35,6 +35,11 @@ agentic-tasks/
 │   ├── tool_agent.png
 │   ├── tools.py                    # Custom tool definitions
 │   └── ouptut.png
+├── 08-Dec-2026/
+│   ├── memory_agent.py   # memory_agent
+│   ├── memory_assistent_flow.png
+│   ├── DESIGN.md               # Documentation how I done it
+│   └── ouptut.png
 ├── .env.example              # Environment variable template
 ├── main_handler.py
 └── requirements.txt          # Python dependencies
@@ -79,4 +84,5 @@ python 03-Dec-2026/graph_state.py
 python 04-Dec-2026/router_graph.py
 python 07-Dec-2026/create_agent_with_tool.py
 python 07-Dec-2026/tool_agent.py
+python 08-Dec-2026/memory_agent.py
 ```

@@ -1,20 +1,19 @@
-| Day | Date | Project | Today's Task | Output to Show | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | 02-Dec-26 | P11 | Install Python 3.11+, VS Code and Git. Create a virtual environment, install langgraph + langchain, put your API key in .env, and get your first reply from the model. | `hello_llm.py` prints a reply | - [x] Complete |
-| 2 | 03-Dec-26 | P11 | Build a 2-node graph with a State (TypedDict): node 1 cleans the question, node 2 asks the LLM. Save a picture of the graph. | `first_graph.py` + graph picture | - [x] Complete |
-| 3 | 04-Dec-26 | P11 | Build a router graph that sends 'math', 'IT' and 'general' questions to different nodes. Then read your project brief and sketch your project graph on paper. | `router_graph.py` + paper sketch | - [x] Complete |
-| 4 | 07-Dec-26 | P11 | Build an agent with 2 tools (calculator, get_time) by hand in LangGraph, then rebuild it with create_agent and compare. | `tool_agent.py` (both versions) | - [x] Complete |
-| 5 | 08-Dec-26 | P11 | Add memory (InMemorySaver + thread_id) to your Day-4 agent. Write DESIGN.md for your project: graph sketch, state fields, nodes, tools, test data. | `memory_agent.py` + `DESIGN.md` | - [ ] In Progress |
-| 6 | 09-Dec-26 | P11 | Mini-exercise (30 min): search tool over 3 documents.<br>Project: Download the Chinook SQLite database. Build list_tables and get_schema tools; the agent describes the database. | Skeleton runs start to end | - [ ] In Progress |
-| 7 | 10-Dec-26 | P11 | Project: Add a write-SQL node, a check_query node and run_query; on error, loop back and fix (max 3 tries). | Main flow works + 2-min recording | - [ ] In Progress |
-| 8 | 11-Dec-26 | P11 | Project: Block INSERT / UPDATE / DELETE / DROP; ask a person to approve any query that returns more than 1,000 rows. | Approval step works (screenshot / log) | - [ ] In Progress |
-| 9 | 14-Dec-26 | P11 | Project: Run the 10 benchmark questions; record right / wrong and the number of retries. | `TEST_RESULTS.md` (10 cases) | - [ ] In Progress |
-| 10 | 15-Dec-26 | P11 | Finish your README and rehearse.<br>Demo: Answer 3 audience questions about the music store. | Final repo + README + live demo | - [ ] In Progress |
-```[cite: 1]
- 
  # Agentic Tasks
 
 A collection of hands-on LangGraph and LangChain experiments and exercises.
+
+| Day | Date | Project | Today's Task | Output to Show | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | 02-Dec-26 | P11 | Install Python 3.11+, VS Code and Git. Create a virtual environment, install langgraph + langchain, put your API key in .env, and get your first reply from the model. | `hello_llm.py` prints a reply | Complete |
+| 2 | 03-Dec-26 | P11 | Build a 2-node graph with a State (TypedDict): node 1 cleans the question, node 2 asks the LLM. Save a picture of the graph. | `first_graph.py` + graph picture | Complete |
+| 3 | 04-Dec-26 | P11 | Build a router graph that sends 'math', 'IT' and 'general' questions to different nodes. Then read your project brief and sketch your project graph on paper. | `router_graph.py` + paper sketch | Complete |
+| 4 | 07-Dec-26 | P11 | Build an agent with 2 tools (calculator, get_time) by hand in LangGraph, then rebuild it with create_agent and compare. | `tool_agent.py` (both versions) | Complete |
+| 5 | 08-Dec-26 | P11 | Add memory (InMemorySaver + thread_id) to your Day-4 agent. Write DESIGN.md for your project: graph sketch, state fields, nodes, tools, test data. | `memory_agent.py` + `DESIGN.md` | In Progress |
+| 6 | 09-Dec-26 | P11 | Mini-exercise (30 min): search tool over 3 documents.<br>Project: Download the Chinook SQLite database. Build list_tables and get_schema tools; the agent describes the database. | Skeleton runs start to end | Not Started |
+| 7 | 10-Dec-26 | P11 | Project: Add a write-SQL node, a check_query node and run_query; on error, loop back and fix (max 3 tries). | Main flow works + 2-min recording | Not Started |
+| 8 | 11-Dec-26 | P11 | Project: Block INSERT / UPDATE / DELETE / DROP; ask a person to approve any query that returns more than 1,000 rows. | Approval step works (screenshot / log) | Not Started |
+| 9 | 14-Dec-26 | P11 | Project: Run the 10 benchmark questions; record right / wrong and the number of retries. | `TEST_RESULTS.md` (10 cases) | Not Started |
+| 10 | 15-Dec-26 | P11 | Finish your README and rehearse.<br>Demo: Answer 3 audience questions about the music store. | Final repo + README + live demo | Not Started 
 
 ## Project Structure
 

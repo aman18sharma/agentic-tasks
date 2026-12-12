@@ -1,6 +1,6 @@
 from typing import Optional, TypedDict
 
-ROW_APPROVAL_THRESHOLD = 2
+ROW_APPROVAL_THRESHOLD = 1000
 
 
 class GuardedSQLState(TypedDict):

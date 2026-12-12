@@ -45,7 +45,7 @@ class GuardedSQLAgent:
         builder.add_conditional_edges(Nodes.RUN_QUERY, self._route_after_run)
 
         builder_graph = builder.compile(checkpointer=self.checkpointer)
-        builder_graph.get_graph().draw_mermaid_png(output_file_path="my.png")
+        builder_graph.get_graph().draw_mermaid_png(output_file_path="guarded_sql_agent.png")
         return builder_graph
 
     def ask(

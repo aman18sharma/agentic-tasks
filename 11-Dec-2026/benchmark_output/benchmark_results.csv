@@ -1,0 +1,68 @@
+id,category,status,attempts,retries,row_count,reason,sql_query,error,question
+Q01,Basic,RIGHT,1,0,10,"The query correctly selects full name, country, and email for the first 10 customers and returns the expected data.","SELECT FirstName || ' ' || LastName AS FullName, Country, Email FROM Customer LIMIT 10",,"List the first 10 customers with their full name, country, and email address."
+Q02,Basic,RIGHT,1,0,25,The query correctly counts tracks per genre and orders the results from highest to lowest count.,"SELECT COALESCE(g.Name, 'Unknown') AS GenreName, COUNT(t.TrackId) AS TrackCount
+FROM Track t
+LEFT JOIN Genre g ON t.GenreId = g.GenreId
+GROUP BY g.Name
+ORDER BY TrackCount DESC",,"How many tracks are in each genre, sorted from highest to lowest count?"
+Q03,Basic,RIGHT,1,0,5,"The query correctly aggregates total revenue per BillingCountry, orders descending, and limits to the top 5, matching the question.","SELECT BillingCountry, SUM(Total) AS TotalRevenue
+FROM Invoice
+GROUP BY BillingCountry
+ORDER BY TotalRevenue DESC
+LIMIT 5",,Which 5 billing countries have the highest total invoice revenue?
+Q04,Basic,RIGHT,1,0,1069,"The query correctly selects tracks with Milliseconds > 300000 and returns the composer and unit price (including extra columns, which is acceptable).","SELECT TrackId, Name, Composer, UnitPrice
+FROM Track
+WHERE Milliseconds > 300000",,"Find all tracks longer than 5 minutes (300,000 milliseconds) along with their composer and unit price."
+Q05,Multi-Hop,RIGHT,1,0,5,"The query correctly aggregates revenue per artist by joining Artist → Album → Track → InvoiceLine (and Invoice), orders by total revenue descending, and limits to the top 5, returning appropriate results.","SELECT a.ArtistId,
+       a.Name,
+       SUM(il.UnitPrice * il.Quantity) AS TotalRevenue
+FROM Artist a
+JOIN Album al      ON al.ArtistId = a.ArtistId
+JOIN Track t       ON t.AlbumId = al.AlbumId
+JOIN InvoiceLine il ON il.TrackId = t.TrackId
+JOIN Invoice i    ON i.InvoiceId = il.InvoiceId
+GROUP BY a.ArtistId, a.Name
+ORDER BY TotalRevenue DESC
+LIMIT 5",,Which 5 artists have generated the highest total sales revenue?
+Q06,Multi-Hop,RIGHT,1,0,3,"The query correctly aggregates invoice totals per employee with the Sales Support Agent title, returning agent name, title, and total revenue.","SELECT 
+    e.EmployeeId,
+    e.FirstName || ' ' || e.LastName AS AgentName,
+    e.Title,
+    IFNULL(SUM(i.Total), 0) AS TotalRevenue
+FROM Employee e
+LEFT JOIN Customer c ON c.SupportRepId = e.EmployeeId
+LEFT JOIN Invoice i ON i.CustomerId = c.CustomerId
+WHERE e.Title LIKE '%Sales Support Agent%'
+GROUP BY e.EmployeeId, e.FirstName, e.LastName, e.Title",,"Show total sales revenue for each sales support agent, including agent name and title."
+Q07,Multi-Hop,RIGHT,1,0,5,"The query correctly filters customers to USA, aggregates purchase quantities per genre, orders descending, and limits to the top 5, matching the question.","SELECT g.Name AS Genre, SUM(il.Quantity) AS Purchases
+FROM Customer c
+JOIN Invoice i ON c.CustomerId = i.CustomerId
+JOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId
+JOIN Track t ON il.TrackId = t.TrackId
+JOIN Genre g ON t.GenreId = g.GenreId
+WHERE c.Country = 'USA'
+GROUP BY g.GenreId, g.Name
+ORDER BY Purchases DESC
+LIMIT 5",,What are the top 5 most purchased genres by customers in the USA?
+Q08,Multi-Hop,RIGHT,1,0,5,"The query correctly joins Album, Artist, Track, and InvoiceLine, sums revenue per album, orders by total revenue descending, and limits to the top 5, returning the required album title, artist name, and revenue.","SELECT a.Title AS AlbumTitle, ar.Name AS ArtistName, SUM(il.UnitPrice * il.Quantity) AS TotalRevenue
+FROM Album a
+JOIN Artist ar ON a.ArtistId = ar.ArtistId
+JOIN Track t ON t.AlbumId = a.AlbumId
+JOIN InvoiceLine il ON il.TrackId = t.TrackId
+GROUP BY a.AlbumId, a.Title, ar.Name
+ORDER BY TotalRevenue DESC
+LIMIT 5",,"List the top 5 albums by total track sales revenue, including the album title and artist name."
+Q09,Complex,RIGHT,1,0,12,"The query correctly formats months as YYYY-MM, filters invoices to 2010, sums total revenue per month, and returns a non‑empty result for each month.","SELECT strftime('%Y-%m', InvoiceDate) AS Month, SUM(Total) AS TotalRevenue
+FROM Invoice
+WHERE strftime('%Y', InvoiceDate) = '2010'
+GROUP BY Month
+ORDER BY Month",,Show monthly total invoice revenue for 2010 using YYYY-MM formatting.
+Q10,Complex / Retry,RIGHT,1,0,8,"The query correctly sums invoice totals per employee, uses LEFT joins to include employees without customers, and returns zero revenue for those employees.","SELECT e.EmployeeId,
+       e.FirstName,
+       e.LastName,
+       COALESCE(SUM(i.Total),0) AS TotalRevenue
+FROM Employee e
+LEFT JOIN Customer c ON e.EmployeeId = c.SupportRepId
+LEFT JOIN Invoice i ON c.CustomerId = i.CustomerId
+GROUP BY e.EmployeeId, e.FirstName, e.LastName
+ORDER BY TotalRevenue DESC",,"Find total revenue per employee, including employees with zero assigned customer sales."

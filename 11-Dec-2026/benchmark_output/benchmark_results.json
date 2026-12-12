@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Q01",
+    "category": "Basic",
+    "question": "List the first 10 customers with their full name, country, and email address.",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 10,
+    "sql_query": "SELECT FirstName || ' ' || LastName AS FullName, Country, Email FROM Customer LIMIT 10",
+    "error": null,
+    "reason": "The query correctly selects full name, country, and email for the first 10 customers and returns the expected data."
+  },
+  {
+    "id": "Q02",
+    "category": "Basic",
+    "question": "How many tracks are in each genre, sorted from highest to lowest count?",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 25,
+    "sql_query": "SELECT COALESCE(g.Name, 'Unknown') AS GenreName, COUNT(t.TrackId) AS TrackCount\nFROM Track t\nLEFT JOIN Genre g ON t.GenreId = g.GenreId\nGROUP BY g.Name\nORDER BY TrackCount DESC",
+    "error": null,
+    "reason": "The query correctly counts tracks per genre and orders the results from highest to lowest count."
+  },
+  {
+    "id": "Q03",
+    "category": "Basic",
+    "question": "Which 5 billing countries have the highest total invoice revenue?",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 5,
+    "sql_query": "SELECT BillingCountry, SUM(Total) AS TotalRevenue\nFROM Invoice\nGROUP BY BillingCountry\nORDER BY TotalRevenue DESC\nLIMIT 5",
+    "error": null,
+    "reason": "The query correctly aggregates total revenue per BillingCountry, orders descending, and limits to the top 5, matching the question."
+  },
+  {
+    "id": "Q04",
+    "category": "Basic",
+    "question": "Find all tracks longer than 5 minutes (300,000 milliseconds) along with their composer and unit price.",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 1069,
+    "sql_query": "SELECT TrackId, Name, Composer, UnitPrice\nFROM Track\nWHERE Milliseconds > 300000",
+    "error": null,
+    "reason": "The query correctly selects tracks with Milliseconds > 300000 and returns the composer and unit price (including extra columns, which is acceptable)."
+  },
+  {
+    "id": "Q05",
+    "category": "Multi-Hop",
+    "question": "Which 5 artists have generated the highest total sales revenue?",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 5,
+    "sql_query": "SELECT a.ArtistId,\n       a.Name,\n       SUM(il.UnitPrice * il.Quantity) AS TotalRevenue\nFROM Artist a\nJOIN Album al      ON al.ArtistId = a.ArtistId\nJOIN Track t       ON t.AlbumId = al.AlbumId\nJOIN InvoiceLine il ON il.TrackId = t.TrackId\nJOIN Invoice i    ON i.InvoiceId = il.InvoiceId\nGROUP BY a.ArtistId, a.Name\nORDER BY TotalRevenue DESC\nLIMIT 5",
+    "error": null,
+    "reason": "The query correctly aggregates revenue per artist by joining Artist \u2192 Album \u2192 Track \u2192 InvoiceLine (and Invoice), orders by total revenue descending, and limits to the top 5, returning appropriate results."
+  },
+  {
+    "id": "Q06",
+    "category": "Multi-Hop",
+    "question": "Show total sales revenue for each sales support agent, including agent name and title.",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 3,
+    "sql_query": "SELECT \n    e.EmployeeId,\n    e.FirstName || ' ' || e.LastName AS AgentName,\n    e.Title,\n    IFNULL(SUM(i.Total), 0) AS TotalRevenue\nFROM Employee e\nLEFT JOIN Customer c ON c.SupportRepId = e.EmployeeId\nLEFT JOIN Invoice i ON i.CustomerId = c.CustomerId\nWHERE e.Title LIKE '%Sales Support Agent%'\nGROUP BY e.EmployeeId, e.FirstName, e.LastName, e.Title",
+    "error": null,
+    "reason": "The query correctly aggregates invoice totals per employee with the Sales Support Agent title, returning agent name, title, and total revenue."
+  },
+  {
+    "id": "Q07",
+    "category": "Multi-Hop",
+    "question": "What are the top 5 most purchased genres by customers in the USA?",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 5,
+    "sql_query": "SELECT g.Name AS Genre, SUM(il.Quantity) AS Purchases\nFROM Customer c\nJOIN Invoice i ON c.CustomerId = i.CustomerId\nJOIN InvoiceLine il ON i.InvoiceId = il.InvoiceId\nJOIN Track t ON il.TrackId = t.TrackId\nJOIN Genre g ON t.GenreId = g.GenreId\nWHERE c.Country = 'USA'\nGROUP BY g.GenreId, g.Name\nORDER BY Purchases DESC\nLIMIT 5",
+    "error": null,
+    "reason": "The query correctly filters customers to USA, aggregates purchase quantities per genre, orders descending, and limits to the top 5, matching the question."
+  },
+  {
+    "id": "Q08",
+    "category": "Multi-Hop",
+    "question": "List the top 5 albums by total track sales revenue, including the album title and artist name.",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 5,
+    "sql_query": "SELECT a.Title AS AlbumTitle, ar.Name AS ArtistName, SUM(il.UnitPrice * il.Quantity) AS TotalRevenue\nFROM Album a\nJOIN Artist ar ON a.ArtistId = ar.ArtistId\nJOIN Track t ON t.AlbumId = a.AlbumId\nJOIN InvoiceLine il ON il.TrackId = t.TrackId\nGROUP BY a.AlbumId, a.Title, ar.Name\nORDER BY TotalRevenue DESC\nLIMIT 5",
+    "error": null,
+    "reason": "The query correctly joins Album, Artist, Track, and InvoiceLine, sums revenue per album, orders by total revenue descending, and limits to the top 5, returning the required album title, artist name, and revenue."
+  },
+  {
+    "id": "Q09",
+    "category": "Complex",
+    "question": "Show monthly total invoice revenue for 2010 using YYYY-MM formatting.",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 12,
+    "sql_query": "SELECT strftime('%Y-%m', InvoiceDate) AS Month, SUM(Total) AS TotalRevenue\nFROM Invoice\nWHERE strftime('%Y', InvoiceDate) = '2010'\nGROUP BY Month\nORDER BY Month",
+    "error": null,
+    "reason": "The query correctly formats months as YYYY-MM, filters invoices to 2010, sums total revenue per month, and returns a non\u2011empty result for each month."
+  },
+  {
+    "id": "Q10",
+    "category": "Complex / Retry",
+    "question": "Find total revenue per employee, including employees with zero assigned customer sales.",
+    "status": "RIGHT",
+    "attempts": 1,
+    "retries": 0,
+    "row_count": 8,
+    "sql_query": "SELECT e.EmployeeId,\n       e.FirstName,\n       e.LastName,\n       COALESCE(SUM(i.Total),0) AS TotalRevenue\nFROM Employee e\nLEFT JOIN Customer c ON e.EmployeeId = c.SupportRepId\nLEFT JOIN Invoice i ON c.CustomerId = i.CustomerId\nGROUP BY e.EmployeeId, e.FirstName, e.LastName\nORDER BY TotalRevenue DESC",
+    "error": null,
+    "reason": "The query correctly sums invoice totals per employee, uses LEFT joins to include employees without customers, and returns zero revenue for those employees."
+  }
+]

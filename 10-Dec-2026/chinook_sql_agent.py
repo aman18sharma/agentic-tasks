@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from typing import Literal
 from sqlalchemy import create_engine, inspect
 from langgraph.graph import END, START, StateGraph
@@ -8,7 +9,15 @@ from nodes import Nodes, SQLAgentState
 MAX_TRIES = 3
 
 DB_PATH = os.getenv("CHINOOK_DB_PATH")
-db = SQLDatabase.from_uri(f"sqlite:///{DB_PATH}")
+
+def database_path() -> str:
+    BASE_DIR = Path(__file__).resolve().parent
+    PROJECT_ROOT = BASE_DIR.parent
+    DEFAULT_DB = PROJECT_ROOT / DB_PATH
+
+    return DEFAULT_DB
+
+db = SQLDatabase.from_uri(f"sqlite:///{database_path()}")
 
 def route_after_check(state: SQLAgentState) -> Literal["run_query", "write_sql", "__end__"]:
     if state.get("error"):
@@ -52,6 +61,7 @@ while True:
     if not question:
         continue
     if question.lower() in {"exit", "quit", "q"}:
+        print("Good Bye!")
         break
 
     result = sql_graph.invoke(

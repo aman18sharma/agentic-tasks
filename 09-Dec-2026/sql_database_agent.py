@@ -5,6 +5,7 @@ from custom_tools import list_tables, get_schema
 
 os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
 MODEL_NAME = os.getenv("GROQ_MODEL_NAME")
+
 llm = ChatGroq(
     model=MODEL_NAME,
     temperature=0

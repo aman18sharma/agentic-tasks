@@ -1,9 +1,12 @@
 import os
+from pathlib import Path
 from typing import Optional, TypedDict
+
 import sqlite3
+from dotenv import load_dotenv
+
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_groq import ChatGroq
-from dotenv import load_dotenv
 
 load_dotenv()
 
@@ -23,6 +26,11 @@ class SQLAgentState(TypedDict):
 
 class Nodes:
     def __init__(self):
+        BASE_DIR = Path(__file__).resolve().parent
+        PROJECT_ROOT = BASE_DIR.parent
+        DEFAULT_DB = PROJECT_ROOT / DB_PATH
+
+        self.db_path = DEFAULT_DB
         self.llm = ChatGroq(model=MODEL_NAME,temperature=0)
 
     def write_sql(self, state: SQLAgentState) -> dict:
@@ -88,7 +96,7 @@ class Nodes:
 
     def run_query(self, state: SQLAgentState) -> dict:
         try:
-            conn = sqlite3.connect(DB_PATH)
+            conn = sqlite3.connect(self.db_path)
             cursor = conn.cursor()
             cursor.execute(state["sql_query"])
             rows = cursor.fetchall()

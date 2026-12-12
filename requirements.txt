@@ -3,3 +3,4 @@ langchain
 python-dotenv
 langchain-groq
 numexpr
+pysqlite3-binary

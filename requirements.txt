@@ -1,6 +1,6 @@
 langgraph
 langchain
+langchain_community
 python-dotenv
 langchain-groq
 numexpr
-pysqlite3-binary
